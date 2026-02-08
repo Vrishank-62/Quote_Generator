@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+  <style>
+    /* Reset default margins and use a simple font stack */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Full-height centered layout with a soft background */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #eee;
+      padding: 1rem;
+    }
+
+    /* Card that holds the quote and button */
+    .quote-card {
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    /* Heading above the quote */
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #a8dadc;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* The quote text - larger and readable */
+    .quote-text {
+      font-size: 1.5rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      min-height: 4.5em;
+    }
+
+    /* Fade-in animation when quote changes */
+    .quote-text.fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Optional: small attribution line under the quote */
+    .quote-author {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Button to get a new random quote */
+    .new-quote-btn {
+      padding: 0.75rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      background: #a8dadc;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .new-quote-btn:hover {
+      background: #7ec8ca;
+      transform: scale(1.02);
+    }
+
+    .new-quote-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="quote-card">
+    <h1>Motivational Quote</h1>
+    <!-- This paragraph will display the random quote -->
+    <p class="quote-text" id="quoteDisplay">Click the button to get a quote.</p>
+    <p class="quote-author" id="quoteAuthor"></p>
+    <!-- Button triggers the random quote function -->
+    <button class="new-quote-btn" id="newQuoteBtn">New Quote</button>
+  </div>
+
+  <script>
+    // ========== QUOTES ARRAY ==========
+    // Store 10 motivational quotes. Each quote is an object with "text" and "author".
+    const quotes = [
+      {
+        text: "The only way to do great work is to love what you do.",
+        author: "— Steve Jobs"
+      },
+      {
+        text: "Believe you can and you're halfway there.",
+        author: "— Theodore Roosevelt"
+      },
+      {
+        text: "It does not matter how slowly you go as long as you do not stop.",
+        author: "— Confucius"
+      },
+      {
+        text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+        author: "— Winston Churchill"
+      },
+      {
+        text: "The future belongs to those who believe in the beauty of their dreams.",
+        author: "— Eleanor Roosevelt"
+      },
+      {
+        text: "You are never too old to set another goal or to dream a new dream.",
+        author: "— C.S. Lewis"
+      },
+      {
+        text: "The only impossible journey is the one you never begin.",
+        author: "— Tony Robbins"
+      },
+      {
+        text: "Do what you can, with what you have, where you are.",
+        author: "— Theodore Roosevelt"
+      },
+      {
+        text: "Your time is limited, so don't waste it living someone else's life.",
+        author: "— Steve Jobs"
+      },
+      {
+        text: "The best time to plant a tree was 20 years ago. The second best time is now.",
+        author: "— Chinese Proverb"
+      }
+    ];
+
+    // Get references to the HTML elements we will update
+    const quoteDisplay = document.getElementById("quoteDisplay");
+    const quoteAuthor = document.getElementById("quoteAuthor");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+    // Track the last quote index so we can avoid showing the same quote twice in a row (optional)
+    let lastQuoteIndex = -1;
+
+    /**
+     * Returns a random quote object from the quotes array.
+     * Tries to pick a different quote than the last one when possible.
+     */
+    function getRandomQuote() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * quotes.length);
+      } while (quotes.length > 1 && index === lastQuoteIndex);
+      lastQuoteIndex = index;
+      return quotes[index];
+    }
+
+    /**
+     * Updates the page to show a new random quote and triggers the fade animation.
+     */
+    function showNewQuote() {
+      const quote = getRandomQuote();
+
+      // Remove the fade-in class so we can add it again for the animation
+      quoteDisplay.classList.remove("fade-in");
+
+      // Use requestAnimationFrame to ensure the class removal is applied before re-adding
+      requestAnimationFrame(function () {
+        quoteDisplay.textContent = quote.text;
+        quoteAuthor.textContent = quote.author;
+        quoteDisplay.classList.add("fade-in");
+      });
+    }
+
+    // When the "New Quote" button is clicked, show a new random quote
+    newQuoteBtn.addEventListener("click", showNewQuote);
+
+    // Show one random quote when the page first loads
+    showNewQuote();
+  </script>
+</body>
+</html>
